@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Happy Birthday Nikitha! 💕</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- FIXED BG + EFFECT CANVASES -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="cf-canvas"></canvas>
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- CUSTOM SCROLLBAR FACE -->
+  <div id="sb">
+    <div id="sb-line"></div>
+    <canvas id="sb-face" width="88" height="88"></canvas>
+  </div>
+
+  <!-- FLOATING BALLOONS (shown after unlock) -->
+  <div id="bals"></div>
+
+  <!-- ============================================================
+     NEW: LOCK SCREEN — Basketball mini-game
+     ============================================================ -->
+  <div id="lock-screen">
+
+    <!-- Score header -->
+    <div class="ls-header">
+      <p class="ls-title">Score 3 baskets to unlock something special 💕</p>
+      <p class="ls-sub">Aim above the hoop and click to shoot • Score: <span id="score-count">0</span> / 3</p>
+      <div class="score-dots">
+        <div class="sdot" id="sd0">🤍</div>
+        <div class="sdot" id="sd1">🤍</div>
+        <div class="sdot" id="sd2">🤍</div>
+      </div>
+    </div>
+
+    <!-- Basketball game canvas -->
+    <canvas id="game-canvas"></canvas>
+    <p class="game-hint">Click above the hoop to shoot 🏀</p>
+
+    <!-- NEW: Jersey reveal (hidden until 3 baskets scored) -->
+    <div id="jersey-wrap">
+      <div class="j-container">
+        <div class="jersey">
+          <div class="jersey-stripe"></div>
+          <div class="jersey-stripe2"></div>
+          <div class="jersey-side l"></div>
+          <div class="jersey-side r"></div>
+          <div class="jersey-name">NIKI</div>
+          <div class="jersey-num">10</div>
+        </div>
+      </div>
+      <p class="j-text">As expected from basketball pro 🏀💖</p>
+      <p class="j-text2">Niki 🐐 | Jersey No: 10</p>
+    </div>
+
+  </div>
+  <!-- END LOCK SCREEN -->
+
+  <!-- ============================================================
+     MAIN WEBSITE CONTENT (hidden until unlock)
+     ============================================================ -->
+  <div id="main-wrap">
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+      <h1 class="hero-title">Happy 21st Birthday<br>Nikitha! 💕</h1>
+      <div class="tw-wrap">
+        <span class="tw-txt" id="tw"></span>
+        <span class="caret" id="caret"></span>
+      </div>
+      <div class="scroll-hint"><span>↓</span><span>scroll</span></div>
+    </section>
+
+    <!-- CAKE SECTION — UPDATED: candles outside tiers, properly centered -->
+    <section id="cake">
+      <h2 class="sec-head">Your Special Cake 🎂</h2>
+      <div class="cake-wrap">
+        <div class="cake">
+          <!-- UPDATED: candles row sits above all tiers -->
+          <div class="c-row" id="c-row"></div>
+          <div class="ct ct1"><span class="ct-lbl">NIKITHA</span></div>
+          <div class="ct ct2"><span class="ct-lbl">HAPPY BIRTHDAY</span></div>
+          <div class="ct ct3"><span class="ct-lbl">✨ CELEBRATING YOU ✨</span></div>
+        </div>
+      </div>
+      <p class="cake-sub">Make a wish, Madam 🕯️</p>
+      <button class="blow-btn" id="blow-btn" onclick="blowCandles()">Blow out the candles! 🌬️</button>
+      <div class="wish-burst" id="wish-burst">
+        <p class="wb-main">Congra-chew-lations Nikitha! ✨</p>
+        <p class="wb-sub">
+          If you don't mind madam... <br>Please guide me with your ELDERLY experience 😅
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION — UPDATED: swapped before quote -->
+    <section id="gallery">
+      <h2 class="sec-head">Our Memories 📸</h2>
+      <div class="gallery-outer">
+        <div class="g-track" id="g-track"></div>
+      </div>
+      <div class="g-nav">
+        <button class="gnbtn" onclick="gPrev()">‹</button>
+        <button class="gnbtn" onclick="gNext()">›</button>
+      </div>
+      <div class="gdots" id="gdots"></div>
+    </section>
+
+    <!-- QUOTE / MESSAGE SECTION — UPDATED: swapped after gallery, glassmorphism redesign -->
+    <section id="message">
+      <div class="q-wrap">
+        <div class="fh-bg" id="fh-bg"></div>
+        <div class="glass-card">
+          <div class="card-glow"></div>
+          <span class="q-mark">"</span>
+          <p class="q-text">Today isn't just your day,<br>It's the day <em>our favourite soul</em> was born.</p>
+          <span class="q-mark" style="transform:rotate(180deg);display:block;margin-top:6px">"</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / WISHES SECTION -->
+    <section id="wishes">
+      <div class="sf" id="sf"></div>
+      <h2 class="w-title">Many more happy returns<br>of the day, Nikitha! 🎉</h2>
+      <p class="w-sub">Here's to another beautiful year of you 💕</p>
+      <button class="love-btn" onclick="openTreatPopup()">Enjoy!</button>
+      <p class="fn">Made with love, just for you</p>
+    </section>
+
+  </div>
+  <!-- END MAIN WRAP -->
+
+  <!-- NEW: Treat Popup -->
+  <div id="treat-overlay" onclick="closeTreatPopup(event)">
+    <div class="treat-card">
+      <div class="treat-sparkles">
+        <span style="left:8%;top:10%;--sd:3.1s">✨</span>
+        <span style="left:80%;top:12%;--sd:2.5s">💕</span>
+        <span style="left:15%;top:75%;--sd:3.8s">🌸</span>
+        <span style="left:75%;top:70%;--sd:2.9s">⭐</span>
+        <span style="left:50%;top:5%;--sd:4s">💖</span>
+      </div>
+      <div class="treat-img-wrap" id="treat-img-wrap">
+        🎂
+      </div>
+      <h2 class="treat-title" id="treat-title">Just a small gift ! 🎁</h2>
+      <p class="treat-msg">
+        Seri ippo <em>treatku kaasu anupudiii!!!</em> 💸😂<br><br>
+        Happy birthday Niki — you deserve every single smile, every treat, and every bit of joy today 💕
+      </p>
+      <!-- floating burst layer -->
+      <div id="popup-burst" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px;">
+      </div>
+      <!-- two playful buttons -->
+      <div class="treat-btn-row">
+        <button class="treat-close" id="btn-treat" onclick="onTreatClick()">Enna treat kekkara! 😤💕</button>
+        <button class="treat-yes" id="btn-yes" onclick="onYesClick()">Anupita poochu! 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load main site JS first (defines helpers and RAF loop) -->
+  <script src="main.js"></script>
+  <!-- Load game JS after (uses helpers from main.js) -->
+  <script src="game.js"></script>
+  <script>
+    // ===== POPUP OPEN/CLOSE =====
+    function openTreatPopup() {
+      sendLove();
+      resetPopup();
+      document.getElementById('treat-overlay').classList.add('open');
+      if (typeof launchCf === 'function') launchCf(80);
+    }
+    function closeTreatPopup(e) {
+      if (e && e.target !== document.getElementById('treat-overlay')) return;
+      document.getElementById('treat-overlay').classList.remove('open');
+    }
+
+    // ===== PLAYFUL BUTTON STATE =====
+    let treatClicks = 0;
+    const TREAT_MAX = 3;
+
+    function resetPopup() {
+      treatClicks = 0;
+      const bt = document.getElementById('btn-treat');
+      const by = document.getElementById('btn-yes');
+      bt.style.cssText = '';
+      by.style.cssText = '';
+      document.getElementById('treat-title').textContent = 'Just a small gift ! 🎁';
+      document.getElementById('popup-burst').innerHTML = '';
+    }
+
+    // Button sizes cycling (shrink treat, grow yes)
+    const SIZES = [
+      ['100%', '100%'],           // click 1 result
+      ['82%', '118%'],
+      ['65%', '135%'],
+      ['48%', '152%'],
+    ];
+
+    function onTreatClick() {
+      treatClicks++;
+      if (treatClicks > TREAT_MAX) {
+        // 4th click → PODI LOOSU MODE
+        podiLoosu();
+        return;
+      }
+      const [ts, ys] = SIZES[treatClicks];
+      const bt = document.getElementById('btn-treat');
+      const by = document.getElementById('btn-yes');
+      bt.style.fontSize = `calc(0.9rem * ${parseFloat(ts) / 100})`;
+      bt.style.padding = `${Math.round(11 * (parseFloat(ts) / 100))}px ${Math.round(36 * (parseFloat(ts) / 100))}px`;
+      bt.style.opacity = Math.max(0.45, parseFloat(ts) / 100);
+      by.style.fontSize = `calc(0.9rem * ${parseFloat(ys) / 100})`;
+      by.style.padding = `${Math.round(11 * (parseFloat(ys) / 100))}px ${Math.round(36 * (parseFloat(ys) / 100))}px`;
+      // wiggle the yes button to draw attention
+      by.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12) rotate(-2deg)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-in-out' });
+    }
+
+    // ===== YAY BURST =====
+    const YAY_ITEMS = ['yay!', 'yay!', 'yay!', 'yay!', '🎉', '✨', '🥳', '💃', '🎊', '🎈'];
+    function onYesClick() {
+      const burst = document.getElementById('popup-burst');
+      // spawn 12 floating items
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.textContent = YAY_ITEMS[Math.floor(Math.random() * YAY_ITEMS.length)];
+        const x = Math.random() * 88 + 5; // %
+        const startY = 90 + Math.random() * 5; // start near bottom
+        el.style.cssText = `
+      position:absolute;
+      left:${x}%;
+      bottom:${100 - startY}%;
+      font-size:${0.9 + Math.random() * 0.9}rem;
+      font-family:'Poppins',sans-serif;
+      font-weight:700;
+      color:${['#FF85A1', '#C9A8EB', '#FFE4A0', '#7B3F5E', '#FF3CAC'][Math.floor(Math.random() * 5)]};
+      opacity:1;
+      pointer-events:none;
+      animation: yayFloat ${0.9 + Math.random() * 0.6}s ease-out forwards;
+      animation-delay:${Math.random() * 0.3}s;
+    `;
+        burst.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+      // also fire global confetti
+      if (typeof launchCf === 'function') launchCf(30);
+    }
+
+    // ===== PODI LOOSU MODE =====
+    function podiLoosu() {
+      // fill burst with crying emojis
+      const burst = document.getElementById('popup-burst');
+      burst.innerHTML = '';
+      const CRIES = ['Podi Loosu!', 'Podi Loosu!', 'Podi Loosu!', '😭', '😤', '💀', '😭', '🫠', '😭', '💀', '😱'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.textContent = CRIES[Math.floor(Math.random() * CRIES.length)];
+        el.style.cssText = `
+      position:absolute;
+      left:${Math.random() * 88}%;
+      font-size:${1.2 + Math.random() * 1.2}rem;
+      opacity:0;
+      animation: yayFloat ${0.8 + Math.random() * 1}s ease-out ${Math.random() * 0.5}s forwards;
+    `;
+        // Spread from multiple Y positions
+        el.style.bottom = (Math.random() * 80) + '%';
+        burst.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+      // Change title
+      document.getElementById('treat-title').textContent = 'Podi Loosu! 😭💀';
+      // shake the card
+      document.querySelector('.treat-card').animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }],
+        { duration: 500, easing: 'ease-in-out' }
+      );
+      // Reset after 2.5s so they can play again
+      setTimeout(() => {
+        treatClicks = 0;
+        const bt = document.getElementById('btn-treat'), by = document.getElementById('btn-yes');
+        bt.style.cssText = ''; by.style.cssText = '';
+        document.getElementById('treat-title').textContent = 'Just a small gift ! 🎁';
+      }, 2500);
+    }
+  </script>
+
+</body>
+
+</html>
